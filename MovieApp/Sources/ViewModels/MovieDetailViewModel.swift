@@ -7,21 +7,21 @@ final class MovieDetailViewModel: ObservableObject {
     @Published var errorMessage: String?
 
     private let service: MovieServiceProtocol
-    private let movieID: String
 
-    init(movieID: String, service: MovieServiceProtocol = MovieService()) {
-        self.movieID = movieID
+    init(service: MovieServiceProtocol = MovieService()) {
         self.service = service
     }
 
-    func fetchDetail() async {
+    func fetchMovieDetail(id: String) async {
         isLoading = true
         defer { isLoading = false }
 
         do {
-            movieDetail = try await service.fetchMovieDetail(id: movieID)
+            let detail = try await service.fetchMovieDetail(id: id)
+            self.movieDetail = detail
+            self.errorMessage = nil
         } catch {
-            errorMessage = "Impossible de charger les détails."
+            self.errorMessage = "Impossible de charger les détails : \(error.localizedDescription)"
         }
     }
 }

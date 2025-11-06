@@ -1,20 +1,28 @@
 import Foundation
 
 struct MockMovieService: MovieServiceProtocol {
-    func searchMovies(query: String) async throws -> [Movie] {
+    func searchMovies(query: String, page: Int = 1) async throws -> [Movie] {
         return [
-            Movie(title: "Inception", year: "2010", imdbID: "tt1375666", type: "movie",
-                  poster: "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmYtYTAwNy00ZjQ5LWFmNTEtODM1ZmRlZjI2YmY3XkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_SX300.jpg"),
-            Movie(title: "Interstellar", year: "2014", imdbID: "tt0816692", type: "movie",
-                  poster: "https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktNDlmZC00ZGE0LWI2YjgtMzUyYjljZjE4NjFkXkEyXkFqcGdeQXVyNjUxMjc1OTM@._V1_SX300.jpg")
+            Movie(title: "The Lord of the Rings: The Fellowship of the Ring", year: "2001",
+                  imdbID: "tt0120737", movieType: "movie",
+                  poster: "https://...poster1.jpg", genre: "Adventure, Fantasy"),
+            Movie(title: "The Lord of the Rings: The Two Towers", year: "2002",
+                  imdbID: "tt0167261", movieType: "movie",
+                  poster: "https://...poster2.jpg", genre: "Adventure, Fantasy"),
+            Movie(title: "Inception", year: "2010",
+                  imdbID: "tt1375666", movieType: "movie",
+                  poster: "https://...inception.jpg", genre: "Action, Sci-Fi")
         ]
     }
 
     func fetchMovieDetail(id: String) async throws -> MovieDetail {
         return MovieDetail(
-            title: "Inception", year: "2010", genre: "Sci-Fi, Action",
-            plot: "Un voleur qui infiltre les rêves doit accomplir l'impossible : implanter une idée dans l'esprit de sa cible.",
-            poster: "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmYtYTAwNy00ZjQ5LWFmNTEtODM1ZmRlZjI2YmY3XkEyXkFqcGdeQXVyNzkwMjQ5NzM@._V1_SX300.jpg"
+            title: "Inception",
+            year: "2010",
+            genre: "Sci-Fi, Action",
+            plot: "Un voleur ...",
+            poster: "https://...inception.jpg"
         )
     }
 }
+

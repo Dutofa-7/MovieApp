@@ -1,28 +1,21 @@
 import SwiftUI
 
-public struct PrimaryButton: View {
-    @StateObject private var viewModel = PrimaryButtonViewModel()
-    let title: String
+public struct PrimaryButton<Label: View>: View {
     let action: () -> Void
+    let label: () -> Label
 
-    public init(_ title: String, action: @escaping () -> Void) {
-        self.title = title
+    public init(action: @escaping () -> Void, @ViewBuilder label: @escaping () -> Label) {
         self.action = action
+        self.label = label
     }
 
     public var body: some View {
-        Button(action: {
-            if viewModel.isEnabled {
-                action()
-            }
-        }) {
-            Text(title)
-                .font(.headline)
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
+        Button(action: action) {
+            label()
                 .padding()
-                .background(viewModel.isEnabled ? AppTheme.primaryColor : Color.gray)
-                .cornerRadius(AppTheme.cornerRadius)
+                .frame(maxWidth: .infinity)
+                .foregroundColor(.white)
+                .cornerRadius(8)
         }
     }
 }

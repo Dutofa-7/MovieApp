@@ -14,15 +14,9 @@
 		A41A8E7B2EBC99FE00608A99 /* MovieApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A41A8E7D2EBC99FE00608A99 /* MovieApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				A41A8EB62EBC9DD400608A99 /* Exceptions for "MovieApp" folder in "MovieApp" target */,
-			);
 			path = MovieApp;
 			sourceTree = "<group>";
 		};
